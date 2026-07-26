@@ -1,0 +1,13 @@
+.venv/
+.venv-1/
+dist/
+build/
+__pycache__/
+*.pyc
+*.mkv
+*.mp4
+*.db
+*.db-shm
+*.db-wal
+*.zip
+legacy/

@@ -1,0 +1,91 @@
+# AnimeTranslator Pro - GPU-only build requirements.
+# This app has no CPU fallback: torch MUST be a CUDA-enabled build, not the default CPU-only
+# wheel that `pip install torch` gives you on Windows. The old cu121 index no longer serves
+# Windows wheels for current torch/Python versions (verified 2026-07-17) - cu126 is the
+# replacement that does. Install with:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu126
+--extra-index-url https://download.pytorch.org/whl/cu126
+
+torch==2.13.0+cu126
+
+altgraph==0.17.5
+annotated-doc==0.0.4
+anyio==4.14.1
+arabic-reshaper==3.0.0
+ass==1.0.3
+ass_parser==1.0
+av==18.0.0
+certifi==2026.6.17
+cffi==2.1.0
+charset-normalizer==3.4.9
+click==8.4.2
+colorama==0.4.6
+ctranslate2==4.8.1
+customtkinter==6.0.0
+darkdetect==0.8.0
+faster-whisper==1.2.1
+filelock==3.29.0
+flatbuffers==25.12.19
+fsspec==2026.4.0
+h11==0.16.0
+hf-xet==1.5.1
+httpcore==1.0.9
+httpx==0.28.1
+huggingface_hub==1.23.0
+idna==3.18
+Jinja2==3.1.6
+markdown-it-py==4.2.0
+MarkupSafe==3.0.3
+mdurl==0.1.2
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.5.1
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cudnn-cu12==9.24.0.43
+onnxruntime==1.27.0
+packaging==26.2
+pefile==2024.8.26
+pillow==12.3.0
+plyer==2.1.0
+protobuf==7.35.1
+psutil==7.2.2
+pycparser==3.0
+pyflakes==3.4.0
+Pygments==2.20.0
+pyinstaller==6.21.0
+pyinstaller-hooks-contrib==2026.6
+pypiwin32==223
+pystray==0.19.5
+# Pinned to the last pure-Python release, not the current 0.5+ series - those ship a Rust
+# extension (via maturin) with no prebuilt wheel for newer Python versions yet, which fails to
+# install on a machine without the MSVC/Rust build toolchain (verified on this machine's
+# Python 3.14 venv). 0.4.2 has no compiled dependency and exposes the same
+# `from bidi.algorithm import get_display` API this app uses.
+python-bidi==0.4.2
+python-vlc==3.0.21203
+pywin32==312
+pywin32-ctypes==0.2.3
+PyYAML==6.0.3
+regex==2026.7.10
+requests==2.34.2
+rich==15.0.0
+safetensors==0.8.0
+setuptools==78.1.0
+shellingham==1.5.4
+six==1.17.0
+soundfile==0.14.0
+sympy==1.14.0
+tkinterdnd2==0.6.2
+tokenizers==0.22.2
+tqdm==4.68.4
+# Adds the Stage-2 critic/editor's local Hebrew NLP layer (HebrewFluencyScorer, see app.py) -
+# runs the bundled dictaBERT checkpoint (models/dictabert/, ~700MB, see app.spec) as a masked-LM
+# pseudo-perplexity judge, not a grammar corrector. transformers pulls its own tokenizers/
+# safetensors/rich/typer stack, and also re-resolves torch unless you reinstall the pinned CUDA
+# build right after (this bit us once: `pip install transformers` alone silently swapped torch
+# for a CPU-only wheel pulled from the default PyPI index instead of the cu126 one above).
+transformers==5.14.1
+typer==0.27.0
+typing_extensions==4.15.0
+urllib3==2.7.0
